@@ -1,0 +1,90 @@
+2023-08-22:
+- warning now appears when ignoring directories, instead of when NOT ignoring them
+
+2023-05-01:
+- replaced menu structure with powershell function parameters
+- refactored as powershell module
+- custom errors are back to using Write-error
+- removed ability to specify individual paths to ignore; now all or nothing
+
+2023-03-02:
+- directory information is now stored in and parsed from an external json file; no longer hardcoded into script
+- simplified the appearance of custom error messages to more easily distinguish from errors thrown by powershell
+- script now prints build date (extracted from script name)
+- script now utilizes a main function instead of running most processes in global scope
+- compare function rewritten
+	- now validates the existence of WinMerge on the machine
+	- no longer changes directories to run WinMerge
+	- Added support for multiple ignore cases (not currently utilized at time of writing script)
+- dump function rewritten
+	- needs more testing as of script writing; seems to work with PICO-8 dumps
+	- removed ability to manually review dumped directories (feature was rarely used)
+	- "New-Item" used instead of "mkdir"
+
+2023-01-03:
+- replaced "photos/windows/" location with "photos"
+- added "video\" as a compare location
+
+2022-12-05:
+- Compare/dump actions now highlighted with different color in console
+- Internally, text commands meant to print to console are now "Write-Host" instead of "Write-Output"
+- New compare ignore options:
+	- project folder: ignore art\?
+	- personal documents: ignore minecraft_packs\?
+- Initial "pick an action" prompt now better matches subsequent ones
+
+2022-11-26:
+- rewritten to be a powershell script; now requires powershell with RemoteSigned execution policy
+- changes to dump operations:
+	- file dumps now automatically save to both locations
+	- verifying successful dumps is now optional
+	- xcopy no longer utilized; powershell "Copy-Item" used instead
+- added \accounts as a compare location
+- removed "NO-ALBUM PHOTOS FROM CURRENT YEAR" as a compare location
+- to speed up compares, certain ones now ask to exclude certain folders:
+	- school documents: exclude _past-semesters\?
+	- music-320mp3: exclude _OUTBOX\?
+
+2022-08-20:
+- updated path for music folder
+- added path for documents\projects folder
+*backup log writing from not-root didn't work when tested
+
+2022-07-08:
+- fixed bug where files would not be dumped to target drive if specified
+- xcopy output for dumps is no longer suppressed
+
+2022-06-21:
+- user folders are now automatically detected
+	- lists of all computer aliases still present as comments at bottom
+- added bell sound when dumps complete
+
+2022-06-18:
+- rewrote the program to remove redundant functions
+	- all WinMerge compares use the same function with different parameters
+	- Minecraft and Pico-8 dumps use the same function with different parameters
+	- Portal 2 dump remains a separate function, for now
+- data logging now works whether script is placed in a drive root or in a subfolder
+- program now asks to winmerge compare game-files directories after dump
+- dumps now open their end product in Explorer and ask for confirmation before recording entry in backup log
+- portal 2 backups are now sorted by date as well
+
+2022-06-17:
+- added support for pico-8 carts and game files folder backups
+- minecraft/portal/pico8 folders ask to compare game files folders after dump
+
+2022-06-06: 
+- added support for backing up windows photos folder and unarchived\<current year> folders (result of migration from google photos)
+- added support for new desktop pc alias
+- fixed bug with minecraft backup which caused other backup attempts to fail afterwards
+
+2022-05-13:
+- fixed bug with showing "dump" disclaimer when only wanting to show the "winmerge" disclaimer
+- added detection of volume names of drives (not just their <letter>: names) and now use this to refer to drives throughout the program.
+- Log entries now record the volume names of the drives compared, as well as the computer the program was run on.
+
+2022-05-05: added the ability for WinMerge to exclude "__local" folder from search (requires latest version of WinMerge). Included to accomodate an experimental "__local" folder in desktop data drive.
+
+2022-05-04: imported Minecraft and Portal 2 backup methods from the old backup assistant.
+
+2022-05-03: initial version. The new assistant is updated to work with new folder structure, as well as keep a log of each time it runs and what it compares.

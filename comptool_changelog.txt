@@ -1,0 +1,16 @@
+2025-05-31: initial GitHub release
+
+2025-06-07:
+- added commandline parameters for left and right directories
+    - overrides config file if these are passed
+    - config file profile not being present is no longer a terminating error (user could instead use commandline parms)
+- error handling for failing to write to log file
+- log file entries now start with backslash when used on windows
+
+2025-11-23:
+- general refactor
+- removed parameters for left and right roots
+- added parameter for config file path (defaults to "comptool-config.json" in script's folder)
+- configuration file format is now json instead of ini/.config
+- folder(s) is now a required parameter (renamed parameter in code to "folders")
+- multiple folders can now be passed at once; program iterates through them in the order given.
